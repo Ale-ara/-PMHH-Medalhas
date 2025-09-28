@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+ <title>[PMHH] Cadastro de Gratificações</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link rel="icon" href="https://i.imgur.com/nKUsYyB.png" />
+  <style>
+     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+     
+    body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(170deg, rgba(35,69,36,0.9) 0%, rgba(28,55,29,0.9) 45%, rgba(17,35,18,0.9) 100%), 
+              url('https://i.imgur.com/wH2dMtc.jpeg') no-repeat center center / cover;
+  color: #eaeaea;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+  ::-webkit-scrollbar {
+        width: 12px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #24473c;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #2C5046;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #142520;
+      }
+
+    body {
+  opacity: 0;
+  animation: fadeInBody 1s ease forwards;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+    .container {
+  max-width: 800px;   /* antes era 600px */
+  width: 90%;         /* ocupa 90% da tela em telas menores */
+  min-width: 400px;   /* nunca fica fino demais */
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+  margin: 20px;
+}
+
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Botões estilo aba */
+   .radio-button-group {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+  margin-bottom: 25px; /* já tinha, pode aumentar */
+}
+    .radio-button-group input {
+      display: none;
+    }
+
+    .radio-button-group label {
+      background: rgba(255,255,255,0.05);
+      color: #ccc;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .radio-button-group input:checked + label {
+      background: #234524; /* Roxo destaque */
+      color: #fff;
+      box-shadow: 0 0 10px #1a881d;
+    }
+
+     
+
+    /* Campos */
+  .input-group {
+  margin-bottom: 18px; /* atual */
+  margin-top: 15px;    /* adicionar espaço extra do topo */
+  display: flex;
+  flex-direction: column;
+}
+    .input-group label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #bbb;
+    }
+
+  .input-group input,
+.input-group textarea {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  font-size: 15px;
+   transform: translateY(2px); /* desce 2px */
+  transition: all 0.3s ease;
+}
+
+/* Efeito ao focar */
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: #234524; 
+  box-shadow: 0 0 12px #386e3a;
+  background: rgba(0,0,0,0.5); /* escurece um pouco */
+  transform: scale(1.02); /* cresce levemente */
+}
+
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Fieldset */
+    fieldset {
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    legend {
+      font-weight: bold;
+      color: #71ad73;
+      padding: 0 10px;
+    }
+
+    /* Escondido */
+    .hidden-section {
+      display: none;
+    }
+
+    /* Botão Enviar */
+    button {
+      width: 100%;
+        padding: 12px 15px;
+        font-size: 14px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        height: auto;
+        min-height: 48px;
+        font-weight: 600;
+        color: #24473c;
+        background: #ffffff;
+        border: 1px solid #ffffff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+   .form-container button[type="submit"] .spinner {
+        display: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #24473c;
+        border-top-color: #162c25;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+      }
+      .form-container button[type="submit"].processing .spinner {
+        display: inline-block;
+      }
+      .form-container button[type="submit"].processing span {
+        margin-right: 5px;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      button[type="submit"]:hover,
+button[type="submit"]:focus {
+  transform: translateY(-3px) scale(1.03);
+  background: #f0e4ff;
+  border-color: #f0e4ff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.6), 0 6px 18px rgba(0, 0, 0, 0.28);
+  outline: none;
+}
+
+      .form-container button[type="submit"]:disabled {
+        background-color: #ccc !important;
+        color: #666 !important;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+
+     .credits {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.7;
+        background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));
+        padding: 15px 25px;
+        border-radius: 8px;
+        display: inline-block;
+        max-width: 95%;
+        width: auto;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        margin-top: 40px;
+        margin-bottom: 10px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s 1s ease-out forwards;
+        text-align: center;
+        z-index: 1;
+        position: relative;
+      }
+      .credits p { margin-bottom: 5px; }
+      .credits p:last-child { margin-bottom: 0; }
+      .credits strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .credits i {
+        margin: 0 3px;
+        opacity: 0.8;
+        font-size: 0.9em;
+      }
+      .credits .line-break {
+        display: block;
+        margin-top: 5px;
+      }
+
+
+      
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="gratificacaoForm">
+      <!-- Escolha do tipo -->
+      <div class="input-group">
+        <span class="radio-group-label"><i class="fa-solid fa-list-ul"></i> Ação:</span>
+        <div class="radio-button-group">
+          <input type="radio" id="justify_type_gratificacao" name="justify_type" value="gratificacao" checked>
+          <label for="justify_type_gratificacao">GRATIFICAÇÃO</label>
+
+          <input type="radio" id="justify_type_remocao" name="justify_type" value="remocao">
+          <label for="justify_type_remocao">REMOÇÃO</label>
+        </div>
+      </div>
+
+      <!-- Campo Gratificação -->
+      <fieldset id="justify_gratificacao_fields" class="justify-details-fieldset">
+        <legend><i class="fa-solid fa-star"></i> Gratificação</legend>
+
+        <div class="input-group">
+          <label for="gratificacao_promotor"><i class="fa-solid fa-user-tie"></i> Promotor:</label>
+          <input type="text" id="gratificacao_promotor" name="gratificacao_promotor" placeholder="Digite o nickname do promotor." required>
+        </div>
+
+        <div class="input-group">
+          <label for="gratificacao_gratificados"><i class="fa-solid fa-users"></i> Gratificados:</label>
+          <input type="text" id="gratificacao_gratificados" name="gratificacao_gratificados" placeholder="Digite os nomes dos gratificados." required>
+        </div>
+
+        <div class="input-group">
+          <label for="gratificacao_qtd"><i class="fa-solid fa-star"></i> Gratificações:</label>
+          <input type="number" id="gratificacao_qtd" name="gratificacao_qtd" placeholder="Digite o número de gratificações." required>
+        </div>
+
+        <div class="input-group">
+          <label for="gratificacao_motivos"><i class="fa-solid fa-comment-dots"></i> Motivos:</label>
+          <textarea id="gratificacao_motivos" name="gratificacao_motivos" placeholder="Digite os motivos." required></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Campo Remoção -->
+      <fieldset id="justify_remocao_fields" class="justify-details-fieldset hidden-section">
+        <legend><i class="fa-solid fa-ban"></i> Remoção de Gratificação</legend>
+
+        <div class="input-group">
+          <label for="remocao_promotor"><i class="fa-solid fa-user-tie"></i> Promotor:</label>
+          <input type="text" id="remocao_promotor" name="remocao_promotor" placeholder="Digite o nickname do promotor." required>
+        </div>
+
+        <div class="input-group">
+          <label for="remocao_gratificados"><i class="fa-solid fa-users"></i> Gratificados:</label>
+          <input type="text" id="remocao_gratificados" name="remocao_gratificados" placeholder="Digite os nomes dos gratificados." required>
+        </div>
+
+        <div class="input-group">
+          <label for="remocao_qtd"><i class="fa-solid fa-star-half-stroke"></i> Gratificações:</label>
+          <input type="number" id="remocao_qtd" name="remocao_qtd" placeholder="Digite o número de gratificações a remover." required>
+        </div>
+
+        <div class="input-group">
+          <label for="remocao_motivos"><i class="fa-solid fa-comment-dots"></i> Motivos:</label>
+          <textarea id="remocao_motivos" name="remocao_motivos" placeholder="Digite os motivos." required></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit">REGISTRAR GRATIFICAÇÃO</button>
+    </form>
+  </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+  <script>
+  const radioGratificacao = document.getElementById("justify_type_gratificacao");
+  const radioRemocao = document.getElementById("justify_type_remocao");
+  const fieldsetGratificacao = document.getElementById("justify_gratificacao_fields");
+  const fieldsetRemocao = document.getElementById("justify_remocao_fields");
+
+  function toggleFields() {
+    if (radioGratificacao.checked) {
+      fieldsetGratificacao.classList.remove("hidden-section");
+      fieldsetRemocao.classList.add("hidden-section");
+
+      // Ativa required só no grupo visível
+      fieldsetGratificacao.querySelectorAll("input, textarea").forEach(el => el.setAttribute("required", "true"));
+      fieldsetRemocao.querySelectorAll("input, textarea").forEach(el => el.removeAttribute("required"));
+    } else {
+      fieldsetGratificacao.classList.add("hidden-section");
+      fieldsetRemocao.classList.remove("hidden-section");
+
+      fieldsetRemocao.querySelectorAll("input, textarea").forEach(el => el.setAttribute("required", "true"));
+      fieldsetGratificacao.querySelectorAll("input, textarea").forEach(el => el.removeAttribute("required"));
+    }
+  }
+
+  // Ativar no carregamento inicial
+  toggleFields();
+
+  radioGratificacao.addEventListener("change", toggleFields);
+  radioRemocao.addEventListener("change", toggleFields);
+</script>
+
+
+  <script>
+    const form = document.getElementById("gratificacaoForm");
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8s85fpnUoF2DdiqfVd4wNl7hMds2s4DXCMEs7hCLnxpGhgYDWV3RHcwxvlvXsTySHnw/exec"; // URL Apps Script
+    const TOPICO_ID = 14; // tópico do fórum
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Descobre qual está ativo
+      const tipo = document.querySelector('input[name="justify_type"]:checked').value;
+
+      let promotor, gratificados, qtd, motivos;
+
+      if (tipo === "gratificacao") {
+        promotor = document.getElementById("gratificacao_promotor").value;
+        gratificados = document.getElementById("gratificacao_gratificados").value;
+        qtd = document.getElementById("gratificacao_qtd").value;
+        motivos = document.getElementById("gratificacao_motivos").value;
+      } else {
+        promotor = document.getElementById("remocao_promotor").value;
+        gratificados = document.getElementById("remocao_gratificados").value;
+        qtd = document.getElementById("remocao_qtd").value;
+        motivos = document.getElementById("remocao_motivos").value;
+      }
+
+     let titulo = tipo === "remocao" ? "REMOÇÃO DE GRATIFICAÇÃO" : "GRATIFICAÇÃO";
+
+let bbcodeMessage = `[center][font=Poppins][center][table style="border-color: black; border-radius: 10px; overflow: hidden; width: auto;" bgcolor="#234524"][tr][td][size=16][center][color=#ffffff][b]${titulo}[/b][/color][/center][/size][/td][/tr][/table][/center][/center]
+
+[font=Poppins][b]Promotor:[/b] ${promotor}
+[b]Gratificados:[/b] ${gratificados}
+[b]Gratificaçõe(s):[/b] ${qtd}
+[b]Motivos:[/b] ${motivos}[/font]`;
+
+      // 1) Envia para planilha
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ tipo, promotor, gratificados, qtd, motivos })
+      })
+        .then(res => res.text())
+        .then(text => console.log("Planilha:", text))
+        .catch(err => console.error("Erro na planilha:", err));
+
+      // 2) Posta no fórum
+setTimeout(function () {
+  $.post("/post?t=14&mode=reply", {
+      t: 14,
+      message: bbcodeMessage,
+      subject: "Resposta Automática", 
+      mode: "reply",
+      post: 1
+    })
+    .done(function () {
+      alert("Postado com sucesso! Você será redirecionado...");
+      location.href = "http://" + location.host + "/t14-?view=newest";
+    })
+    .fail(function () {
+      alert("Houve um erro ao postar no fórum!");
+    });
+}, 600);
+});
+  </script>
+</body>
+</html>
