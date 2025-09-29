@@ -105,8 +105,8 @@
 
     /* Campos */
   .input-group {
-  margin-bottom: 18px; /* atual */
-  margin-top: 15px;    /* adicionar espaço extra do topo */
+  margin-bottom: 18px; 
+  margin-top: 15px;    
   display: flex;
   flex-direction: column;
 }
@@ -124,20 +124,18 @@
   background: rgba(0,0,0,0.3);
   color: #fff;
   font-size: 15px;
-   transform: translateY(2px); /* desce 2px */
+   transform: translateY(2px);
   transition: all 0.3s ease;
 }
 
-/* Efeito ao focar */
 .input-group input:focus,
 .input-group textarea:focus {
   outline: none;
   border-color: #234524; 
   box-shadow: 0 0 12px #386e3a;
-  background: rgba(0,0,0,0.5); /* escurece um pouco */
-  transform: scale(1.02); /* cresce levemente */
+  background: rgba(0,0,0,0.5); 
+  transform: scale(1.02);
 }
-
 
     textarea {
       min-height: 100px;
@@ -159,12 +157,10 @@
       padding: 0 10px;
     }
 
-    /* Escondido */
     .hidden-section {
       display: none;
     }
 
-    /* Botão Enviar */
     button {
       width: 100%;
         padding: 12px 15px;
@@ -216,6 +212,26 @@ button[type="submit"]:focus {
   outline: none;
 }
 
+button[type="submit"] .spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #24473c;    
+  border-top-color: #162c25; 
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-left: 10px;
+}
+
+button[type="submit"].processing .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
       .form-container button[type="submit"]:disabled {
         background-color: #ccc !important;
         color: #666 !important;
@@ -262,14 +278,11 @@ button[type="submit"]:focus {
         margin-top: 5px;
       }
 
-
-      
   </style>
 </head>
 <body>
   <div class="container">
     <form id="gratificacaoForm">
-      <!-- Escolha do tipo -->
       <div class="input-group">
         <span class="radio-group-label"><i class="fa-solid fa-list-ul"></i> Ação:</span>
         <div class="radio-button-group">
@@ -287,12 +300,12 @@ button[type="submit"]:focus {
 
         <div class="input-group">
           <label for="gratificacao_promotor"><i class="fa-solid fa-user-tie"></i> Promotor:</label>
-          <input type="text" id="gratificacao_promotor" name="gratificacao_promotor" placeholder="Digite o nickname do promotor. Ex: i,t" required>
+          <input type="text" id="gratificacao_promotor" name="gratificacao_promotor" placeholder="Digite o nickname do promotor." required>
         </div>
 
         <div class="input-group">
           <label for="gratificacao_gratificados"><i class="fa-solid fa-users"></i> Gratificados:</label>
-          <input type="text" id="gratificacao_gratificados" name="gratificacao_gratificados" placeholder="Digite os nickname dos gratificados. Ex: fulano1 / fulano2" required>
+          <input type="text" id="gratificacao_gratificados" name="gratificacao_gratificados" placeholder="Digite os nomes dos gratificados." required>
         </div>
 
         <div class="input-group">
@@ -312,12 +325,12 @@ button[type="submit"]:focus {
 
         <div class="input-group">
           <label for="remocao_promotor"><i class="fa-solid fa-user-tie"></i> Promotor:</label>
-          <input type="text" id="remocao_promotor" name="remocao_promotor" placeholder="Digite o nickname do promotor. Ex: .:Dre.Duck:.." required>
+          <input type="text" id="remocao_promotor" name="remocao_promotor" placeholder="Digite o nickname do promotor." required>
         </div>
 
         <div class="input-group">
           <label for="remocao_gratificados"><i class="fa-solid fa-users"></i> Gratificados:</label>
-          <input type="text" id="remocao_gratificados" name="remocao_gratificados" placeholder="Digite os nomes dos gratificados. Ex: fulano1 / fulano2" required>
+          <input type="text" id="remocao_gratificados" name="remocao_gratificados" placeholder="Digite os nomes dos gratificados." required>
         </div>
 
         <div class="input-group">
@@ -331,7 +344,10 @@ button[type="submit"]:focus {
         </div>
       </fieldset>
 
-      <button type="submit">REGISTRAR GRATIFICAÇÃO</button>
+      <button type="submit">
+  <span>REGISTRAR GRATIFICAÇÃO</span>
+  <div class="spinner"></div>
+</button>
     </form>
   </div>
 
@@ -361,24 +377,21 @@ button[type="submit"]:focus {
     }
   }
 
-  // Ativar no carregamento inicial
   toggleFields();
 
   radioGratificacao.addEventListener("change", toggleFields);
   radioRemocao.addEventListener("change", toggleFields);
 </script>
 
-
   <script>
     const form = document.getElementById("gratificacaoForm");
 
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8s85fpnUoF2DdiqfVd4wNl7hMds2s4DXCMEs7hCLnxpGhgYDWV3RHcwxvlvXsTySHnw/exec"; // URL Apps Script
-    const TOPICO_ID = 14; // tópico do fórum
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8s85fpnUoF2DdiqfVd4wNl7hMds2s4DXCMEs7hCLnxpGhgYDWV3RHcwxvlvXsTySHnw/exec";
+    const TOPICO_ID = 14; 
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      // Descobre qual está ativo
       const tipo = document.querySelector('input[name="justify_type"]:checked').value;
 
       let promotor, gratificados, qtd, motivos;
@@ -423,7 +436,6 @@ setTimeout(function () {
       post: 1
     })
     .done(function () {
-      alert("Postado com sucesso! Você será redirecionado...");
       location.href = "http://" + location.host + "/t14-?view=newest";
     })
     .fail(function () {
@@ -432,5 +444,63 @@ setTimeout(function () {
 }, 600);
 });
   </script>
+
+<script>
+function detectForumUser() {
+  const logoutLink = document.querySelector('a[href*="logout"]');
+  if (logoutLink) {
+    const match = logoutLink.textContent.match(/\[(.*?)\]/);
+    if (match && match[1]) {
+      return match[1];
+    }
+  }
+  return null;
+}
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const allowedReferrer = "https://policepbr.forumeiros.com/t18-topiconovoteste"; 
+  const cameFrom = document.referrer;
+
+  if (cameFrom && cameFrom.startsWith(allowedReferrer)) {
+    console.log("Acesso autorizado, veio do tópico certo.");
+    document.querySelector('.container').style.display = '';
+  } else {
+    // Bloqueia acesso
+    const msg = document.createElement('div');
+    msg.style.color = '#ffd3d3';
+    msg.style.textAlign = 'center';
+    msg.style.padding = '24px';
+    msg.style.background = 'rgba(0,0,0,0.4)';
+    msg.style.borderRadius = '8px';
+    msg.innerHTML = `
+      <strong>Atenção:</strong> você não pode acessar essa página por link direto.<br><br>
+      <button id="goTopic">Ir para o tópico correto</button>
+    `;
+    document.body.innerHTML = '';
+    document.body.appendChild(msg);
+
+    document.getElementById('goTopic').addEventListener('click', () => {
+      window.location.href = allowedReferrer;
+    });
+  }
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("gratificacaoForm");
+  const submitBtn = form.querySelector("button[type='submit']");
+  const btnText = submitBtn.querySelector("span");
+
+  form.addEventListener("submit", (e) => {
+   
+    submitBtn.classList.add("processing");
+    submitBtn.disabled = true; 
+    btnText.textContent = "POSTAGEM SENDO REALIZADA...";
+  });
+});
+</script>
 </body>
 </html>
